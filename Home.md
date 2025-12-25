@@ -1,6 +1,6 @@
-# VTOL rcplane — Pixhawk + Raspberry Pi (Project Wiki)
+# VTOL RC Plane — Pixhawk + Raspberry Pi (Project Wiki)
 
-> Student-built VTOL rcPlane combining fixed-wing efficiency with multicopter VTOL capability.  
+> Student-built VTOL RC Plane combining fixed-wing efficiency with multicopter VTOL capability.  
 > Companion computer (Raspberry Pi) for high-level autonomy, Pixhawk 2.4.8 for low-level flight control.
 
 ---
@@ -19,9 +19,9 @@
 ---
 
 ## Project Summary
-This repository documents a 10-week semester project to design, build and demonstrate a small-scale **QuadPlane VTOL**: a winged airframe that uses vertical motors for takeoff/landing and transitions to fixed-wing forward flight for efficient cruise. The system uses:
+This repository documents a 10-week semester project to design, build, and demonstrate a small-scale **RC Plane VTOL**: a winged airframe that uses vertical motors for takeoff/landing and transitions to fixed-wing forward flight for efficient cruise. The system uses:
 
-- **Pixhawk 2.4.8** running ArduPlane (QuadPlane mode) for attitude control, VTOL transitions and mission execution.  
+- **Pixhawk 2.4.8** running ArduPlane (RC Plane mode) for attitude control, VTOL transitions, and mission execution.  
 - **Raspberry Pi 4 (8 GB)** as a companion computer for MAVLink control, video streaming, and higher-level perception (obstacle detection/avoidance).  
 - A ~2 m wingspan foam airframe, tilt motors for VTOL, servos for control surfaces, and 4S LiPo power.
 
@@ -32,7 +32,7 @@ This repository documents a 10-week semester project to design, build and demons
 <details>
 <summary><strong>Click to expand: Architecture diagram & data flow</strong></summary>
 
-### High level flow
+### High-level flow
 1. **Pilot / Ground Station** ↔ Telemetry Radio (433/900 MHz) ↔ **Pixhawk**  
 2. **Raspberry Pi** ↔ Pixhawk (UART / MAVLink) — high-level commands, vision triggers, logs  
 3. **Pi Camera** → GStreamer → Ground Laptop (UDP) for live HD video  
@@ -42,7 +42,7 @@ This repository documents a 10-week semester project to design, build and demons
 ### Interaction notes
 - Pixhawk handles fast control loops (stabilization) and executes AUTO missions.  
 - Raspberry Pi runs DroneKit/pymavlink scripts for mission automation, perception-triggered actions, and video streaming.  
-- Use MAVLink messages to command mode switches, upload missions and request telemetry.
+- Use MAVLink messages to command mode switches, upload missions, and request telemetry.
 
 </details>
 
@@ -72,14 +72,14 @@ This repository documents a 10-week semester project to design, build and demons
 
 ## Software Stack & Integration
 
-- **Flight stack:** ArduPlane + QuadPlane enabled on Pixhawk (Q_ENABLE=1). Configure QuadPlane parameters and transitions in the `firmware/pixhawk/` folder.  
+- **Flight stack:** ArduPlane + RC Plane enabled on Pixhawk (Q_ENABLE=1). Configure RC Plane parameters and transitions in the `firmware/pixhawk/` folder.  
 - **Companion computer:** Raspberry Pi OS (64-bit). Use `python3`, `dronekit`/`pymavlink` for MAVLink control.  
 - **Vision & stream:** `OpenCV` experiments on Pi; `GStreamer` for low-latency UDP video streaming.  
 - **GCS:** Mission Planner (Windows) for parameter tuning, mission upload, and telemetry monitoring.
 
 ### Example roles (Pi ↔ Pixhawk)
 - Pi: autonomous mission launcher, vision-based obstacle trigger, video stream host.  
-- Pixhawk: stabilized flight, smooth transitions, failsafe and RTL.
+- Pixhawk: stabilized flight, smooth transitions, failsafe, and RTL.
 
 ---
 
@@ -108,7 +108,7 @@ This repository documents a 10-week semester project to design, build and demons
 
 - **Bench tests:** servo directions, tilt mechanism range, ESC/map throttle curve.  
 - **Safety:** use a kill-switch, tethering during first hover tests, and a smoke-stop during power-up.  
-- **Tuning:** follow ArduPilot QuadPlane tuning guide (stabilize rate PIDs first, then transition parameters).  
+- **Tuning:** follow ArduPilot RC Plane tuning guide (stabilize rate PIDs first, then transition parameters).  
 - **Data logging:** store `.bin`/`.log` from Pixhawk and Pi logs in `logs/` for each test.
 
 ---
@@ -123,11 +123,11 @@ Use GitHub Projects (Kanban) for weekly tasks. Link issues to cards for traceabi
 <details>
 <summary>Click to view references</summary>
 
-1. ArduPilot QuadPlane overview — https://ardupilot.org/plane/docs/quadplane-overview.html  
-2. PX4 QuadPlane & FunCub docs — https://docs.px4.io/ (vtol_quadplane guides)  
+1. ArduPilot RC Plane overview — https://ardupilot.org/plane/docs/quadplane-overview.html  
+2. PX4 RC Plane & FunCub docs — https://docs.px4.io/ (vtol_quadplane guides)  
 3. Pixhawk / Pixhawk kit vendors & wiring guides — (Robu, Zbotic, FlyRobo links)  
 4. DroneKit / pymavlink tutorials (YouTube / examples)  
-5. Instructables & community QuadPlane builds for tilt/servo mechanics
+5. Instructables & community RC Plane builds for tilt/servo mechanics
 
 (Full references and the list of sources used in project planning are stored in `docs/references.md`.)
 
